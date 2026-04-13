@@ -1,0 +1,137 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\mateu\\desktop\\studia\\semestr5\\dziennik\\projekt\\webapplication1\\webapplication1\\controllers\\examcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\examcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\mateu\\desktop\\studia\\semestr5\\dziennik\\projekt\\webapplication1\\webapplication1\\data\\examgrade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\data\\examgrade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\mateu\\desktop\\studia\\semestr5\\dziennik\\projekt\\webapplication1\\webapplication1\\services\\examservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\examservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\mateu\\desktop\\studia\\semestr5\\dziennik\\projekt\\webapplication1\\webapplication1\\controllers\\examgradecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\examgradecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\mateu\\desktop\\studia\\semestr5\\dziennik\\projekt\\webapplication1\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\mateu\\desktop\\studia\\semestr5\\dziennik\\projekt\\webapplication1\\webapplication1\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\mateu\\desktop\\studia\\semestr5\\dziennik\\projekt\\webapplication1\\webapplication1\\services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 369,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ExamService.cs",
+              "DocumentMoniker": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Services\\ExamService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\ExamService.cs",
+              "ToolTip": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Services\\ExamService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\ExamService.cs",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAkwKoAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T09:07:07.444Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ExamController.cs",
+              "DocumentMoniker": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Controllers\\ExamController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\ExamController.cs",
+              "ToolTip": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Controllers\\ExamController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\ExamController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAgwCwAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T09:06:48.79Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ExamGradeController.cs",
+              "DocumentMoniker": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Controllers\\ExamGradeController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\ExamGradeController.cs",
+              "ToolTip": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Controllers\\ExamGradeController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\ExamGradeController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T09:06:40.161Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ExamGrade.cs",
+              "DocumentMoniker": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Data\\ExamGrade.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Data\\ExamGrade.cs",
+              "ToolTip": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Data\\ExamGrade.cs",
+              "RelativeToolTip": "WebApplication1\\Data\\ExamGrade.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T09:06:17.229Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
+              "ToolTip": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeToolTip": "WebApplication1\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T13:39:22.734Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LoginService.cs",
+              "DocumentMoniker": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Services\\LoginService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\LoginService.cs",
+              "ToolTip": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Services\\LoginService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\LoginService.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwCkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T19:21:27.472Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoginController.cs",
+              "DocumentMoniker": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Controllers\\LoginController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\LoginController.cs",
+              "ToolTip": "C:\\Users\\mateu\\Desktop\\Studia\\Semestr5\\Dziennik\\projekt\\WebApplication1\\WebApplication1\\Controllers\\LoginController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\LoginController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAqwB4AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T19:21:17.202Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
