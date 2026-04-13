@@ -1,0 +1,63 @@
+.calendar-section {
+  padding: 20px;
+}
+
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.calendar-table th,
+.calendar-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.calendar-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+.calendar-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+.presence {
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.status-obecny {
+  color: #155724;
+  background-color: #d4edda;
+}
+
+.status-nieobecny {
+  color: #721c24;
+  background-color: #f8d7da;
+}
+
+.status-usprawiedliwiony {
+  color: #856404;
+  background-color: #fff3cd;
+}
+
+.action-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.action-btn:hover {
+  background-color: #0056b3;
+}
