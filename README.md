@@ -1,182 +1,179 @@
-# Dziennik Studencki
+# Student Gradebook
 
-Kompletny system dziennika akademickiego z podzialem na role Student i Prowadzacy.
-Projekt laczy frontend React, backend ASP.NET Core Web API oraz PostgreSQL z funkcjami PL/pgSQL do raportowania i predykcji ocen.
+A complete academic gradebook system with two roles: Student and Lecturer.
+The project combines a React frontend, an ASP.NET Core Web API backend, and PostgreSQL with PL/pgSQL functions for reporting and grade prediction.
 
-## Co robi aplikacja
+## What the Application Does
 
-System obsluguje codzienny obieg informacji w dzienniku:
+The system supports the day-to-day academic workflow:
 
-- logowanie uzytkownika jako Student lub Prowadzacy,
-- przeglad listy przedmiotow przypisanych do zalogowanej osoby,
-- praca na kalendarzu zajec i ewidencja obecnosci,
-- tworzenie egzaminow i zarzadzanie wymaganiami wstepnymi,
-- wpisywanie ocen czastkowych i koncowych,
-- podglad statystyk i raportow liczonych w bazie danych,
-- predykcja ocen na podstawie historii i zaleznosci miedzy przedmiotami.
+- user login as Student or Lecturer,
+- browsing the list of subjects assigned to the logged-in user,
+- working with the class calendar and attendance tracking,
+- creating exams and managing prerequisites,
+- entering partial and final grades,
+- viewing statistics and reports calculated in the database,
+- predicting grades based on history and subject dependencies.
 
-## Spis tresci
+## Table of Contents
 
-1. [Architektura i modulowe dzialanie](#architektura-i-modulowe-dzialanie)
-2. [Role i scenariusze uzycia](#role-i-scenariusze-uzycia)
-3. [Logika biznesowa ocen i frekwencji](#logika-biznesowa-ocen-i-frekwencji)
-4. [Funkcje SQL i raportowanie](#funkcje-sql-i-raportowanie)
-5. [Mapa API](#mapa-api)
-6. [Stack technologiczny](#stack-technologiczny)
-7. [Struktura repozytorium](#struktura-repozytorium)
-8. [Uruchomienie lokalne](#uruchomienie-lokalne)
-9. [Konfiguracja bazy danych](#konfiguracja-bazy-danych)
-10. [Przydatne komendy](#przydatne-komendy)
+1. [Architecture and Modular Design](#architecture-and-modular-design)
+2. [Roles and Usage Scenarios](#roles-and-usage-scenarios)
+3. [Business Logic for Grades and Attendance](#business-logic-for-grades-and-attendance)
+4. [SQL Functions and Reporting](#sql-functions-and-reporting)
+5. [API Map](#api-map)
+6. [Technology Stack](#technology-stack)
 
-## Architektura i modulowe dzialanie
+
+## Architecture and Modular Design
 
 ### Frontend (React)
 
-Interfejs sklada sie z widokow, ktore odpowiadaja glownej nawigacji:
+The UI consists of views that correspond to the main navigation including:
 
-- Login - autoryzacja na podstawie roli,
-- Calendar - lista zajec i obecnosc,
-- Subjects -> SubjectDetails - egzaminy, oceny, wymagania i histogram,
-- Statistics - raporty studenta lub prowadzacego.
+- Login - role-based authorization,
+- Calendar - class list and attendance,
+- Subjects -> SubjectDetails - exams, grades, prerequisites, and histogram,
+- Statistics - student or lecturer reports.
 
-Frontend komunikuje sie z backendem przez Axios i endpointy REST pod prefiksem /api.
+The frontend communicates with the backend via Axios and REST endpoints under the /api prefix.
 
 ### Backend (ASP.NET Core)
 
-Backend jest podzielony na:
+The backend is divided into:
 
-- Controllers - wystawienie endpointow HTTP,
-- Services - logika domenowa (walidacje, autoryzacja kontekstu grupy/przedmiotu, przetwarzanie ocen),
-- Data (EF Core) - mapowanie encji i zapytania do PostgreSQL,
-- Exceptions + filtr HTTP - mapowanie bledow domenowych na odpowiedzi API,
-- Swagger - dokumentacja i testowanie endpointow.
+- Controllers - HTTP endpoint exposure,
+- Services - domain logic (validation, group/subject context authorization, grade processing),
+- Data (EF Core) - entity mapping and PostgreSQL queries,
+- Exceptions + HTTP filter - mapping domain errors to API responses,
+- Swagger - endpoint documentation and testing.
 
-### Baza danych (PostgreSQL)
+### Database (PostgreSQL)
 
-Relacyjny model obejmuje m.in. Students, Lecturers, Groups, Terms, Subjects, Classes, Exams, ExamGrades, Attendances, FinalGrades.
-Obok standardowych tabel aplikacja korzysta z funkcji PL/pgSQL do raportow i predykcji.
+The relational model includes, among others: Students, Lecturers, Groups, Terms, Subjects, Classes, Exams, ExamGrades, Attendances, and FinalGrades.
+In addition to standard tables, the application uses PL/pgSQL functions for reporting and prediction.
 
-## Role i scenariusze uzycia
+## Roles and Usage Scenarios
 
-### 1) Logowanie
+### 1) Login
 
-Uzytkownik wybiera role na ekranie logowania:
+The user selects a role on the login screen:
 
 - Student -> POST /api/login/student
-- Prowadzacy -> POST /api/login/lecturer
+- Lecturer -> POST /api/login/lecturer
 
-Po poprawnym logowaniu frontend trzyma dane uzytkownika (id, imie, nazwisko, email) i przelacza widoki zgodnie z rola.
+After successful login, the frontend stores user data (id, first name, last name, email) and switches views according to the selected role.
 
-### 2) Student - typowy przeplyw
+### 2) Student - Typical Flow
 
-1. Otwiera Subjects i pobiera aktualne przedmioty przypisane przez termin/grupe.
-2. W SubjectDetails widzi liste egzaminow z:
-   - swoja ocena (jezeli juz wpisana),
-   - przewidywana ocena egzaminu,
-   - wymaganiami wstepnymi egzaminu.
-3. W Calendar widzi harmonogram zajec i status obecnosci dla kazdych zajec.
-4. W Statistics widzi raport globalny: GPA, frekwencja, liczba zaliczonych/niezaliczonych egzaminow i status ryzyka.
-5. W wierszu Ocena koncowa dostaje informacje, czy ocena jest wystawiona czy przewidywana.
+1. Opens Subjects and fetches current subjects assigned by term/group.
+2. In SubjectDetails, sees the exam list with:
+   - their own grade (if already entered),
+   - predicted exam grade,
+   - exam prerequisites.
+3. In Calendar, sees class schedule and attendance status for each class.
+4. In Statistics, sees a global report: GPA, attendance, number of passed/failed exams, and risk status.
+5. In the Final Grade row, receives information on whether the grade is assigned or predicted.
 
-### 3) Prowadzacy - typowy przeplyw
+### 3) Lecturer - Typical Flow
 
-1. Otwiera Calendar i dla wybranych zajec uzupelnia obecnosci studentow.
-2. W Subjects wybiera przedmiot i przechodzi do SubjectDetails.
-3. Moze utworzyc nowy egzamin (data, opis, waga, wymagania wstepne).
-4. Dla egzaminu wpisuje lub aktualizuje oceny studentow.
-5. Moze wpisywac oceny koncowe dla studentow przypisanych do przedmiotu.
-6. Dla kazdego egzaminu moze podejrzec histogram rozkladu ocen.
-7. W Statistics otrzymuje raport trudnosci oceniania wzgledem sredniej uczelni.
+1. Opens Calendar and fills attendance for selected classes.
+2. In Subjects, selects a subject and goes to SubjectDetails.
+3. Can create a new exam (date, description, weight, prerequisites).
+4. Enters or updates student exam grades for the selected exam.
+5. Can enter final grades for students assigned to the subject.
+6. Can preview a grade distribution histogram for each exam.
+7. In Statistics, receives a lecturer grading difficulty report against the university average.
 
-## Logika biznesowa ocen i frekwencji
+## Business Logic for Grades and Attendance
 
-### Egzaminy i oceny czastkowe
+### Exams and Partial Grades
 
-- Tworzenie egzaminu sprawdza poprawna wage (backend waliduje zakres > 0 i <= 10).
-- Egzamin jest przypisywany do grupy powiazanej z terminem danego przedmiotu.
-- Aktualizacja ocen egzaminu:
-  - aktualizuje istniejace wpisy,
-  - tworzy brakujace,
-  - blokuje wpisywanie ocen studentom spoza grupy egzaminu.
+- Exam creation validates weight correctness (backend validates range > 0 and <= 10).
+- The exam is assigned to the group associated with the term of the given subject.
+- Exam grade updates:
+  - update existing entries,
+  - create missing ones,
+  - block grade entry for students outside the exam group.
 
-### Frekwencja
+### Attendance
 
-- Prowadzacy dla danych zajec dostaje liste studentow z grupy.
-- Zapis obecnosci dziala jako upsert:
-  - aktualizuje istniejace rekordy,
-  - dodaje nowe dla studentow faktycznie nalezacych do danej grupy zajeciowej.
+- For a given class, the lecturer receives the list of students from the group.
+- Attendance saving works as an upsert:
+  - updates existing records,
+  - adds new ones for students who actually belong to the class group.
 
-### Ocena koncowa
+### Final Grade
 
-- Jezeli ocena koncowa jest juz wystawiona, student dostaje status ASSIGNED.
-- Jezeli nie ma oceny wystawionej, backend liczy wartosc przewidywana (status PREDICTED) z funkcji SQL CalculateFinalGrade.
-- Przy recznej aktualizacji ocen koncowych backend pilnuje, aby student nalezal do grup realizujacych ten przedmiot.
+- If the final grade is already assigned, the student gets ASSIGNED status.
+- If no final grade is assigned, the backend calculates a predicted value (PREDICTED status) using the CalculateFinalGrade SQL function.
+- During manual final grade updates, the backend ensures that the student belongs to groups that take the subject.
 
-## Funkcje SQL i raportowanie
+## SQL Functions and Reporting
 
-W folderze stored-functions znajduja sie funkcje obslugiwane przez backend.
+The stored-functions folder contains functions used by the backend.
 
 ### CalculateFinalGrade
 
-Liczy przewidywana ocene koncowa jako:
+Calculates the predicted final grade as:
 
-- srednia wazona ocen egzaminacyjnych,
-- minus kara za nieobecnosci (0.5 za kazda nieobecnosc),
-- z dolnym progiem 2.0.
+- weighted average of exam grades,
+- minus attendance penalty (0.5 for each absence),
+- with a lower bound of 2.0.
 
 ### PredictExamGrade
 
-Szacuje wynik egzaminu docelowego na podstawie:
+Estimates the target exam result based on:
 
-- przedmiotow wymaganych (ExamPrerequisites),
-- srednich ocen studenta z tych przedmiotow,
-- poziomow RequiredLevel jako wag.
+- required subjects (ExamPrerequisites),
+- the student's average grades from those subjects,
+- RequiredLevel values used as weights.
 
 ### GetStudentPerformanceReport
 
-Zwraca raport studenta:
+Returns a student report with:
 
 - GlobalGPA,
-- procent frekwencji,
-- liczbe egzaminow zdanych/niezdanych,
+- attendance percentage,
+- number of passed/failed exams,
 - status: Excellent / Good / At Risk.
 
 ### GetExamGradeHistogram
 
-Buduje rozklad ocen 2.0-5.0 z liczebnoscia i procentem dla wskazanego egzaminu.
+Builds a 2.0-5.0 grade distribution with counts and percentages for the specified exam.
 
 ### EvaluateLecturerDifficulty
 
-Raportuje profil oceniania prowadzacego:
+Reports the lecturer grading profile:
 
-- srednia ocen prowadzacego,
-- srednia globalna uczelni,
+- lecturer average grade,
+- university-wide average grade,
 - pass rate,
-- werdykt trudnosci i porownanie do sredniej uczelni.
+- difficulty verdict and comparison to university average.
 
-## Mapa API
+## API Map
 
-Ponizej glowny zakres endpointow wykorzystywanych przez frontend:
+Below is the main set of endpoints used by the frontend:
 
-### Logowanie
+### Login
 
 - POST /api/login/student
 - POST /api/login/lecturer
 
-### Przedmioty
+### Subjects
 
 - GET /api/subjects
 - GET /api/students/{studentId}/subjects
 - GET /api/lecturers/{lecturerId}/subjects
 
-### Zajecia i frekwencja
+### Classes and Attendance
 
 - GET /api/students/{studentId}/classes
 - GET /api/lecturers/{lecturerId}/classes
 - GET /api/classes/{classId}/students
 - PUT /api/classes/{classId}/attendances
 
-### Egzaminy i oceny egzaminacyjne
+### Exams and Exam Grades
 
 - GET /api/students/{studentId}/subjects/{subjectId}/exams
 - GET /api/subjects/{subjectId}/exams
@@ -185,26 +182,25 @@ Ponizej glowny zakres endpointow wykorzystywanych przez frontend:
 - GET /api/exams/{examId}/students
 - GET /api/exams/{examId}/histogram
 
-### Oceny koncowe
+### Final Grades
 
 - GET /api/students/{studentId}/subjects/{subjectId}/final-grades
 - GET /api/subjects/{subjectId}/students
 - GET /api/subjects/{subjectId}/final-grades
 - PUT /api/subjects/{subjectId}/final-grades
 
-### Raporty
+### Reports
 
 - GET /api/students/{studentId}/report
 - GET /api/lecturers/{lecturerId}/report
 
-## Stack technologiczny
+## Technology Stack
 
 ### Backend
 
 - .NET 9 (ASP.NET Core Web API)
-- Entity Framework Core 9
+- Entity Framework Core
 - Npgsql (PostgreSQL)
-- AutoMapper
 - Swagger (Swashbuckle)
 
 ### Frontend
@@ -213,9 +209,3 @@ Ponizej glowny zakres endpointow wykorzystywanych przez frontend:
 - Vite
 - Axios
 - ESLint
-
-### Baza i narzedzia
-
-- PostgreSQL 14
-- Docker Compose
-- pgAdmin 4
